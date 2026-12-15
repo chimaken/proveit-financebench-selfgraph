@@ -20,3 +20,4 @@ __pycache__/
 *.pyc
 .venv/
 results/*.json
+!results/devsubset_retrieval.json
