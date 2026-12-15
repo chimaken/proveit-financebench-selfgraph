@@ -185,6 +185,30 @@ Stage 3 writes `results/<split>_retrieval.json` and a markdown summary next to
 it, with the per-question scores, the retrieved passage ids and pages, the
 bootstrap intervals, and the paired comparison.
 
+**No API key is needed and nothing is paid for.** The encoder runs locally on
+CPU, the graph runs in an embedded Kuzu database, and the metric needs no
+language model. A judge can re-run the whole thing from a clean checkout.
+
+### One-command demo
+
+Shows a single question side by side: the passages each system retrieved, the
+gold page, and whether each system covered it.
+
+```bash
+python -m proveit.demo --split dev --docs 6
+```
+
+It prints the failure mode this project is about. For "Does AMD have a
+healthy liquidity profile based on its quick ratio for FY22?" the dense
+baseline put six of *American Express* passages in its top ten and missed the
+gold page entirely. Two filings with near-identical balance-sheet wording is
+exactly what dense similarity cannot separate, and exactly what a graph that
+knows which filing a number belongs to can.
+
+Cost on a 2-core, 8 GB machine: the corpus build is about 10 minutes per
+split (the PDFs are downloaded once and cached), the graph build about 4 hours
+per split, the embedding index about 2.5 hours, the evaluation a few minutes.
+
 ---
 
 ## Layout
