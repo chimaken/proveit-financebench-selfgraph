@@ -235,6 +235,9 @@ class GraphSystem:
         # id is not the corpus id.
         self.passage_index = passage_index or {}
         self._graph = None
+        # One event loop for the life of the graph: the store handle is
+        # bound to the loop it was opened on.
+        self._loop = None
         # The cached dense matrix, shared with the vector baseline.
         self._dense_matrix = None
         self._dense_ids: list[str] = []
@@ -316,9 +319,21 @@ class GraphSystem:
             finally:
                 await graph.close()
 
-        return asyncio.run(_build())
+        return self._run(_build())
 
     # --- retrieve ---------------------------------------------------------
+    def _run(self, coro):
+        """Run a coroutine on a loop that stays alive between calls.
+
+        Each call used its own ``asyncio.run``, which makes a new event loop
+        every time. A store handle is bound to the loop it was opened on, so
+        the graph was reopened and re-read for every question, which cost
+        seconds per query. One long-lived loop keeps the handle open.
+        """
+        if self._loop is None:
+            self._loop = asyncio.new_event_loop()
+        return self._loop.run_until_complete(coro)
+
     def retrieve(
         self,
         question_id: str,
@@ -403,14 +418,24 @@ class GraphSystem:
                 search_scores[corpus_id] = hit.score
 
             # Dense ranking over the same passages, with the same encoder the
-            # vector baseline uses. This is the signal the graph walk could not
+            # vector baseline uses. This is the signal the graph could not
             # match on its own.
             dense_order = self._dense_order(question, limit=passage_k)
 
-            # Merge the rankings by reciprocal rank fusion.
+            # The graph's own ranking: the passages the walk reached first,
+            # then the passages the graph's search ranked next. This is the
+            # list the fusion was measured against.
+            graph_order: list[str] = []
+            seen: set[str] = set()
+            for corpus_id in walk_order + search_order:
+                if corpus_id not in seen:
+                    seen.add(corpus_id)
+                    graph_order.append(corpus_id)
+
+            # Merge the two rankings by reciprocal rank fusion.
             fused = _reciprocal_rank_fusion(
                 dense_order,
-                walk_order,
+                graph_order,
                 walk_weight=WALK_WEIGHT,
                 dense_weight=DENSE_WEIGHT,
             )
@@ -436,13 +461,16 @@ class GraphSystem:
                 reason=result.reason,
             )
 
-        return asyncio.run(_retrieve())
+        return self._run(_retrieve())
 
     def close(self) -> None:
         """Release the graph handle."""
         if self._graph is not None:
-            asyncio.run(self._graph.close())
+            self._run(self._graph.close())
             self._graph = None
+        if self._loop is not None:
+            self._loop.close()
+            self._loop = None
 
     # --- dense ranking ----------------------------------------------------
     def _dense_order(self, question: str, limit: int = 40) -> list[str]:
@@ -516,7 +544,7 @@ class GraphSystem:
             finally:
                 await graph.close()
 
-        return asyncio.run(_export())
+        return self._run(_export())
 
 
 def payload_text(doc_json: str) -> str:
