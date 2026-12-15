@@ -190,6 +190,16 @@ differences. Read a gap as real only when that interval leaves zero.
 
 ## Reproducing
 
+**On Windows**, where `make` is often not installed, the same stages run
+through a cross-platform runner with no extra tooling:
+
+```bash
+python run_eval.py            # everything
+python run_eval.py retrieval  # retrieval only, needs no API key
+```
+
+On Linux and macOS:
+
 ```bash
 pip install -r requirements.txt
 

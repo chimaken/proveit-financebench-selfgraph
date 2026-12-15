@@ -7,6 +7,11 @@
 #   make site     regenerates the live results site
 #   make clean    removes the build artefacts
 #
+# On Windows, where `make` is often not installed, run the same stages with
+# the cross-platform runner instead:
+#   python run_eval.py            # everything
+#   python run_eval.py retrieval  # retrieval only, no API key needed
+#
 # API keys
 #   OPENROUTER_API_KEY  needed by `make eval` for the answer arm (both systems
 #                       use the same model, so the key is the only secret).
