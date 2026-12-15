@@ -29,6 +29,24 @@ RESULTS_DIR = WORKSPACE / "results"
 GRAPH_DIR = WORKSPACE / "data" / "graph"
 
 
+def _restrict_to_subset(passages, questions, docs: int):
+    """Restrict the corpus and the questions to the evaluation subset.
+
+    The subset is the filings with the most dev questions, pinned in
+    ``proveit.answer_eval.EVAL_SUBSET`` so the published numbers cannot drift
+    when the corpus is rebuilt.
+    """
+    if not docs:
+        return passages, questions, None
+    from .answer_eval import EVAL_SUBSET
+
+    keep = list(EVAL_SUBSET)[:docs]
+    keep_set = set(keep)
+    subset_passages = [p for p in passages if p.doc_id in keep_set]
+    subset_questions = [q for q in questions if q.doc_name in keep_set]
+    return subset_passages, subset_questions, keep
+
+
 def cmd_prepare(args: argparse.Namespace) -> None:
     """Build the canonical passage corpus."""
     build_corpus(args.split, args.limit)
@@ -80,9 +98,12 @@ def cmd_run(args: argparse.Namespace) -> None:
         )
         sys.exit(2)
 
-    passages = load_passages(args.split)
-    questions = build_questions(args.split, args.limit)
+    all_passages = load_passages(args.split)
+    all_questions = build_questions(args.split, args.limit)
+    passages, questions, keep = _restrict_to_subset(all_passages, all_questions, args.docs)
     print(f"Corpus: {len(passages)} passages | Questions: {len(questions)}")
+    if keep:
+        print(f"Evaluation subset: {', '.join(keep)}")
 
     systems: dict[str, dict] = {}
 
@@ -120,15 +141,22 @@ def cmd_run(args: argparse.Namespace) -> None:
         from .graph_system import GraphSystem
 
         graph_path = GRAPH_DIR / f"{args.split}_graph.kuzu"
+        index_path = passage_index_path(args.split)
+        if args.docs:
+            # The subset graph is the one built from the evaluation subset.
+            graph_path = GRAPH_DIR / "mini_graph.kuzu"
+            index_path = GRAPH_DIR / "mini_graph_passage_index.json"
         if not graph_path.exists():
             print(
                 f"No graph at {graph_path}. Run: python -m proveit.bakeoff build-graph --split {args.split}",
                 file=sys.stderr,
             )
             sys.exit(1)
-
-        index_path = passage_index_path(args.split)
         passage_index = load_passage_index(args.split)
+        if args.docs:
+            passage_index = (
+                json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
+            )
         if not passage_index:
             print(
                 f"No passage index at {index_path}. Re-run build-graph for this split.",
@@ -205,6 +233,12 @@ def main() -> None:
     run.add_argument("--level", default="balanced", choices=["light", "balanced", "max"])
     run.add_argument("--seeds", default="synonyms", choices=["bm25", "synonyms", "embeddings"])
     run.add_argument("--final", action="store_true", help="Required to run the test split")
+    run.add_argument(
+        "--docs",
+        type=int,
+        default=0,
+        help="limit to the first N filings of the evaluation subset (0 = the whole split)",
+    )
 
     args = parser.parse_args()
     if args.command == "prepare":
