@@ -339,6 +339,17 @@ On this machine (2 cores, 8 GB):
 that order. From a clean checkout, run `make corpus` and `make graph` first
 and the total is about 35 minutes, with the graph build the long pole.
 
+One caveat worth stating: make is not installed on every Windows machine, so
+the repo also ships a cross-platform runner that does the same stages with no
+extra tooling, prints how long each stage took, and exits non-zero on failure:
+
+```
+python run_eval.py            # everything
+python run_eval.py retrieval  # retrieval only, needs no API key
+```
+
+On Linux and macOS, make eval is the command to use.
+
 ## Reproducibility
 
 `make eval` in the repo reruns every number above.
@@ -352,6 +363,9 @@ export OPENROUTER_API_KEY=...      # only needed for the answer arm
 make corpus                        # download the filings, cut the passages
 make graph                         # build the SelfGraph knowledge graph
 make eval                          # retrieval + answers + regenerate the site
+
+# or, on Windows without make:
+python run_eval.py
 ```
 
 What makes it reproducible:
