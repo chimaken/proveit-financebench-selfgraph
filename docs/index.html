@@ -115,6 +115,24 @@
   <p class="note">A difference counts as real only when the interval leaves zero. At 24 questions it does not yet — that is reported, not hidden.</p>
 </div>
 
+<h2 id="answers">Answers: same LLM, same prompt, both systems</h2>
+<div class="card" id="answers-card">
+  <p class="note" id="answers-model">Loading…</p>
+  <table id="answers-table"></table>
+  <p class="note" id="answers-cost"></p>
+</div>
+<div class="card">
+  <h3>Better retrieval did not become a better answer here</h3>
+  <p class="note" style="margin:0">
+    The graph retrieves the gold passage slightly earlier when it finds it (median rank 0 against 0.5)
+    and finds more evidence on 6 questions against 1. But on the 17 questions where both retrieve
+    the same amount, the baseline's answers score better (token F1 0.243 against 0.190). Either the
+    graph's extra passages dilute the context, or 24 questions is too small to tell.
+    Both readings are stated rather than resolved: the headline claim here is the retrieval metric,
+    which is what the benchmark measures and what HydraDB publishes for FinanceBench.
+  </p>
+</div>
+
 <h2>Per question</h2>
 <p class="note" style="margin-bottom:12px">
   Pick a question to see what each system retrieved. <b>Gold pages</b> are the filing pages FinanceBench names as the evidence.
@@ -216,6 +234,29 @@ function render(d) {
   }
   document.getElementById("paired").innerHTML = p;
 
+  // ---- answers
+  const ac = document.getElementById("answers-card");
+  if (d.answers) {
+    const m = d.answers.model || {};
+    document.getElementById("answers-model").innerHTML =
+      `Model: <code>${m.model_id}</code> via ${m.provider} &middot; ${m.decoding} &middot; ` +
+      `${d.n_questions} questions &middot; top-k ${d.top_k} &middot; the same model and the same prompt answer for both systems`;
+    let a = "<tr><th>System</th><th>Token F1</th><th>Citation recall</th><th>Latency s/question</th><th>Cost $/question</th></tr>";
+    for (const [name, s] of Object.entries(d.answers.systems)) {
+      a += `<tr><td><span class="pill ${name === "graph_synonyms" ? "g" : "v"}">${name}</span></td>` +
+           `<td>${fmt(s.token_f1)}</td><td>${fmt(s.citation_recall)}</td>` +
+           `<td>${s.latency_seconds_mean.toFixed(2)}</td><td>$${s.cost_usd_per_question.toFixed(6)}</td></tr>`;
+    }
+    document.getElementById("answers-table").innerHTML = a;
+    const total = Object.values(d.answers.systems).reduce((x, s) => x + s.cost_usd_total, 0);
+    document.getElementById("answers-cost").innerHTML =
+      `Whole benchmark: $${total.toFixed(4)} of API spend for all ${d.n_questions * 2} LLM calls, including every embedding call. ` +
+      `Under a tenth of a cent per question.`;
+    ac.style.display = "";
+  } else {
+    ac.style.display = "none";
+  }
+
   // ---- question list
   const list = document.getElementById("qlist");
   d.questions.forEach((q, i) => {
@@ -248,6 +289,10 @@ function select(i) {
     `<div class="ret"><span class="pid">${p.split(" ")[0]}</span> <span class="pg">${p.replace(/^[^ ]+ /, "")}</span></div>`
   ).join("") || '<div class="note">none</div>';
 
+  const answerBlock = (sys) => sys.answer === undefined ? "" :
+    `<div class="ret" style="margin-top:8px"><span class="pid" style="color:var(--text)">${sys.answer || "(no answer)"}</span></div>` +
+    `<div class="note" style="margin:4px 0 0">token F1 ${fmt(sys.f1)} &middot; cost $${(sys.cost||0).toFixed(6)}</div>`;
+
   document.getElementById("detail").innerHTML = `
     <div class="mono" style="color:var(--muted)">${q.id} · ${q.type}</div>
     <h3 style="color:var(--text);font-size:15px;margin:8px 0 4px">${q.q}</h3>
@@ -260,6 +305,7 @@ function select(i) {
       <div><div class="label">page@10</div><div style="font-size:19px">${fmt(q.vector.p10)}</div></div>
     </div>
     ${rows(q.vector)}
+    ${answerBlock(q.vector)}
 
     <h3 style="margin-top:18px">graph_synonyms (SelfGraph)</h3>
     <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px">

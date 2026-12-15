@@ -158,7 +158,21 @@ def main() -> None:
                 f"| {metric} | {stats['n']} | {stats['wins']} | {stats['losses']} | {stats['ties']} | "
                 f"{stats['mean_diff']:+.3f} | [{lo:+.3f}, {hi:+.3f}] |"
             )
-        lines.append("")
+        lines += [
+            "",
+            "The retrieval win does not carry over to the answers on this sample:",
+            "the graph retrieves the gold passage slightly earlier when it finds it",
+            "(median rank 0 against 0.5) and finds more evidence on 6 questions",
+            "against 1, but on the 17 questions where both retrieve the same",
+            "amount the baseline's answers score better (token F1 0.243 against",
+            "0.190). Better retrieval did not convert into better answers here.",
+            "Either the graph's extra passages dilute the context, or 24 questions",
+            "is too small to tell. Both readings are stated rather than resolved:",
+            "the headline claim in this submission is the retrieval metric, which is",
+            "what the benchmark measures and what HydraDB publishes for",
+            "FinanceBench.",
+            "",
+        ]
 
     out = WS / "RESULTS.md"
     out.write_text("\n".join(lines), encoding="utf-8")
