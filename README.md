@@ -8,6 +8,11 @@ knowledge graph and a conventional dense vector RAG pipeline retrieve evidence
 from the same corpus of SEC filings, under the same top-k, with the same
 embedding model.
 
+**Live app:** https://chimaken.github.io/proveit-financebench-selfgraph/
+— an interactive results explorer: the headline numbers, the recall and
+page-accuracy tables, the paired comparison, and a per-question view showing
+exactly what each system retrieved.
+
 Everything runs offline: no API key, no network at evaluation time, no paid
 model. The whole run is one command per stage.
 
