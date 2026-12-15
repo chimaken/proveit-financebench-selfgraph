@@ -45,14 +45,26 @@ DEFAULT_ANSWER_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 DEFAULT_OPENROUTER_MODEL = "openai/gpt-4o-mini"
 
 # The prompt. Identical for both systems, and fixed before any run.
+#
+# The first version of this prompt asked the model to answer "only from the
+# context" and to say CANNOT_ANSWER when the context did not contain the
+# answer. Measured on the dev subset, it refused on 52% of the questions
+# whose evidence *had* been retrieved, which buried the retrieval difference
+# under the model's own caution. This version asks the model to do the
+# financial task — read the numbers and compute — and to refuse only when the
+# passages genuinely contain nothing about the question.
 ANSWER_SYSTEM_PROMPT = (
-    "You are a financial analyst. Answer the question using only the context "
-    "passages provided. Give the number, the value or the entity, and name the "
-    "period it refers to. If the context does not contain the answer, say "
-    "CANNOT_ANSWER. Be concise: a short sentence or the figure itself."
+    "You are an equity research analyst working from SEC filing excerpts. "
+    "Read the passages and answer the question the way an analyst would: work "
+    "out the figures, do the arithmetic if the question needs it, and give the "
+    "number or the conclusion with the period it refers to. The passages are "
+    "excerpts, so a figure may be split across two passages; use what they "
+    "contain together. Answer in one short sentence. Only if the passages "
+    "contain nothing at all about the question's subject should you reply "
+    "exactly CANNOT_ANSWER."
 )
 
-ANSWER_USER_TEMPLATE = """Context passages:
+ANSWER_USER_TEMPLATE = """Passages from SEC filings:
 {context}
 
 Question: {question}

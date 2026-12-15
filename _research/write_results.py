@@ -120,6 +120,46 @@ def main() -> None:
             lines.append(f"| `{name}` | {summary.get('mean_wall_seconds', 0.0):.2f} |")
         lines.append("")
 
+    # ---- the answer arm, if it has been run --------------------------
+    answers_path = RESULTS / "dev_answers.json"
+    if answers_path.exists():
+        answers = json.loads(answers_path.read_text(encoding="utf-8"))
+        model = answers.get("model", {})
+        lines += [
+            "## Answers: the same LLM, the same prompt, both systems",
+            "",
+            f"- Model: `{model.get('model_id')}` via {model.get('provider')}",
+            f"- Decoding: {model.get('decoding')}",
+            f"- Questions: {answers.get('n_questions')}",
+            f"- Top-k passed to the model: {answers.get('top_k')}",
+            "",
+            "| System | Token F1 | Citation recall | Refusals | Latency s/question | Cost $/question |",
+            "|---|---|---|---|---|---|",
+        ]
+        for name, summary in answers.get("systems", {}).items():
+            refusals = sum(
+                1
+                for r in answers["results"][name]
+                if "CANNOT_ANSWER" in (r.get("answer") or "").upper()
+            )
+            lines.append(
+                f"| `{name}` | {summary['token_f1']:.3f} | {summary['citation_recall']:.3f} | "
+                f"{refusals}/{summary['n_questions']} | {summary['latency_seconds_mean']:.2f} | "
+                f"{summary['cost_usd_per_question']:.6f} |"
+            )
+        lines += [
+            "",
+            "| Paired comparison | N | Better | Worse | Tied | Mean difference | 95% CI |",
+            "|---|---:|---:|---:|---:|---:|---|",
+        ]
+        for metric, stats in answers.get("paired", {}).items():
+            lo, hi = stats["ci_95"]
+            lines.append(
+                f"| {metric} | {stats['n']} | {stats['wins']} | {stats['losses']} | {stats['ties']} | "
+                f"{stats['mean_diff']:+.3f} | [{lo:+.3f}, {hi:+.3f}] |"
+            )
+        lines.append("")
+
     out = WS / "RESULTS.md"
     out.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {out}")
