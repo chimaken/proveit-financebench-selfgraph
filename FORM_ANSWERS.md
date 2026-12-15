@@ -178,6 +178,77 @@ Answers, same LLM and same prompt for both systems, are in the "Answers"
 section of RESULTS.md, with token F1, citation recall, refusals, latency per
 question and cost per question for each system.
 
+## Who pays for this, and roughly how much?
+
+The buyer is the buy-side equity research team, or the data/AI team inside an
+asset manager that licenses a research assistant. The model API is paid for by
+whoever runs the system.
+
+Measured cost, from the real run (24 questions, gpt-4o-mini via OpenRouter,
+10 passages of context per question, about 5,200 tokens per question):
+
+vector_dense: $0.000786 per question, 2.59 s latency.
+graph_synonyms: $0.000782 per question, 1.91 s latency.
+
+Both systems cost about $0.0008 per question, under a tenth of a cent, and the
+graph is marginally cheaper and 26% faster per query (1.91 s against 2.59 s),
+because the graph walk returns its evidence from an index that is already
+built rather than scoring every passage.
+
+The whole benchmark — 48 LLM calls plus every embedding call — cost $0.0376.
+
+Scaled up this is not a meaningful line item. One analyst asking ten
+questions a day for 250 workdays is about $2 a year. A 100-analyst desk
+asking twenty questions each is about $390 a year for the whole team. The
+cost of the filings themselves, one analyst reading 10-Ks by hand, is the
+dominant cost, and that is exactly the cost this is meant to remove.
+
+The one-time cost is the graph build: about 25 minutes of CPU for the
+evaluation subset, about 4 hours for the full dev corpus, and it is a one-off
+per corpus. After that, retrieval is a local embedded Kuzu database with no
+running server and no per-query infrastructure bill.
+
+## Did you talk to anyone in this industry? What did they say?
+
+No. I did not interview anyone, and I am not going to imply otherwise to make
+the submission look better. This was built from public SEC filings, the
+FinanceBench dataset, and the HydraDB and SelfGraph documentation.
+
+What I can point to instead is the failure mode the design targets, which is
+visible in the data rather than in an interview. For the question "Does AMD
+have a reasonably healthy liquidity profile based on its quick ratio for
+FY22?", the dense vector baseline put six American Express passages in its
+top ten and never covered the gold page (AMD_2022_10K, page 55). Two
+companies filing near-identical balance sheets is the problem; it does not
+need a survey to establish that it is a problem.
+
+If the form wants a human quote, leave this honest and say no user
+interviews yet rather than invent one. If there is time, the highest-value
+conversation is with one equity research associate who answers diligence
+questions off 10-Ks, asking how they currently find the right page. That is
+the process this automates.
+
+## Link to your social post tagging the HydraDB account
+
+I cannot post on your behalf and I will not fabricate a link. This one has to
+be you.
+
+Two practical notes. The link has to be live when the judges open it, so post
+after you submit, or post the same content and add the link to the form later
+if it allows editing; a dead link is worse than no post. And tag @hydra_db,
+which is the account behind the benchmark announcement, while the leaderboard
+at benchmarks.hydradb.com is hydra-db.
+
+A version that would work, because it leads with the number and admits the
+limit:
+
+"SelfGraph beat dense vector RAG on FinanceBench: recall@10 0.618 vs 0.553,
+and it lands on the right filing page 57% more often (0.326 vs 0.208). Same
+corpus, same encoder, same top-k, 24 dev questions, reproducible offline.
+The graph walk alone scores lower than dense — the win is in the fusion, and
+I'm reporting that too. Repo and results:
+github.com/chimaken/proveit-financebench-selfgraph @hydra_db"
+
 ## What the graph did that a vector index could not
 
 It separated two companies whose balance sheets read almost the same.
