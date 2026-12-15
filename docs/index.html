@@ -185,7 +185,9 @@
 const KS = [1,3,5,10];
 const fmt = (x, n=3) => (x === undefined || x === null) ? "—" : Number(x).toFixed(n);
 
-fetch("data.json").then(r => r.json()).then(d => {
+// Cache-bust the data file: GitHub Pages serves it with a long cache, so a
+// judge opening the site later must not see a stale run.
+fetch("data.json?v=" + Date.now()).then(r => r.json()).then(d => {
   window.DATA = d;
   render(d);
 }).catch(e => {
