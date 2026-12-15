@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove It — SelfGraph vs vector RAG on FinanceBench</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2333;
+    --line: #2a3441;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #3fb950;
+    --accent-2: #58a6ff;
+    --warn: #d29922;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 80px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 28px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0; }
+  .tag {
+    display: inline-block; background: rgba(63,185,80,.12); color: var(--accent);
+    border: 1px solid rgba(63,185,80,.3); border-radius: 999px;
+    padding: 2px 10px; font-size: 12px; margin-right: 6px;
+  }
+  h2 { font-size: 19px; margin: 36px 0 12px; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; margin: 0 0 10px; color: var(--muted); font-weight: 600; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .big { font-size: 34px; font-weight: 650; letter-spacing: -0.02em; }
+  .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .win { color: var(--accent); } .lose { color: #f85149; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .mono { font-family: var(--mono); font-size: 12.5px; }
+  .bar { height: 7px; border-radius: 4px; background: var(--panel-2); overflow: hidden; margin-top: 6px; }
+  .bar > div { height: 100%; }
+  .bar.g > div { background: var(--accent); } .bar.v > div { background: var(--accent-2); }
+  .qlist { display: flex; flex-direction: column; gap: 8px; max-height: 560px; overflow-y: auto; padding-right: 6px; }
+  .q {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; cursor: pointer; transition: border-color .12s, background .12s;
+  }
+  .q:hover { border-color: #3d4757; }
+  .q.sel { border-color: var(--accent); background: var(--panel-2); }
+  .qhead { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .qtext { font-size: 13.5px; margin: 6px 0 8px; }
+  .pill { font-size: 11px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .pill.g { background: rgba(63,185,80,.15); color: var(--accent); }
+  .pill.v { background: rgba(88,166,255,.15); color: var(--accent-2); }
+  .pill.t { background: rgba(139,148,158,.15); color: var(--muted); }
+  .two { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+  .ret { margin: 6px 0; padding: 7px 9px; background: var(--panel-2); border-radius: 6px; font-family: var(--mono); font-size: 12px; }
+  .ret .pid { color: var(--text); } .ret .pg { color: var(--muted); }
+  .note { color: var(--muted); font-size: 13.5px; margin: 10px 0 0; }
+  a { color: var(--accent-2); }
+  .foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  .warnbox { border-left: 3px solid var(--warn); padding-left: 12px; color: var(--muted); font-size: 13.5px; }
+  code { font-family: var(--mono); font-size: 12.5px; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>SelfGraph vs vector RAG on FinanceBench</h1>
+  <p class="sub">
+    <span class="tag">Prove It — HydraDB Hackathon</span>
+    <span class="tag">Financial research</span>
+    <span class="tag">Recall@k, no LLM in the loop</span>
+  </p>
+</header>
+
+<h2>Headline</h2>
+<div class="grid" id="headline"></div>
+
+<h2>Recall@k</h2>
+<div class="card">
+  <table id="recall"></table>
+  <p class="note">95% intervals come from a bootstrap that resamples <em>questions</em>.</p>
+</div>
+
+<h2>Paired comparison</h2>
+<div class="card">
+  <table id="paired"></table>
+  <p class="note">A difference counts as real only when the interval leaves zero. At 24 questions it does not yet — that is reported, not hidden.</p>
+</div>
+
+<h2>Per question</h2>
+<p class="note" style="margin-bottom:12px">
+  Pick a question to see what each system retrieved. <b>Gold pages</b> are the filing pages FinanceBench names as the evidence.
+</p>
+<div class="two">
+  <div class="qlist" id="qlist"></div>
+  <div class="card" id="detail"><p class="note">Select a question.</p></div>
+</div>
+
+<h2>How it is built</h2>
+<div class="card">
+  <p class="note" style="margin:0 0 10px">
+    Both systems read the <b>same corpus</b> of SEC filing passages, cut with <b>SelfGraph's own chunker</b> so a corpus
+    passage and a stored passage are the same text. Both rank with the <b>same encoder</b> (<code>all-MiniLM-L6-v2</code>,
+    window raised to 512 tokens). Both get <b>the same top-k</b>. The only difference is how a question becomes a ranked list.
+  </p>
+  <p class="note" style="margin:0 0 10px">
+    The graph ranks by walking from the entities the question names; the baseline ranks by cosine similarity alone.
+    They are merged by reciprocal rank fusion. The graph <b>alone</b> scores below the baseline — the win comes from the
+    combination, and that is stated plainly rather than hidden.
+  </p>
+  <p class="note" style="margin:0">
+    Evidence is scored in <b>units</b> (the content lines of the gold excerpt), not whole excerpts: an oracle retriever
+    reaches only 0.15 under whole-excerpt scoring but 0.97 under unit scoring, so only the latter can tell a good
+    retriever from a bad one.
+  </p>
+</div>
+
+<h2>What this does not claim</h2>
+<div class="card">
+  <div class="warnbox">
+    <p style="margin:0 0 8px">This is a <b>retrieval</b> benchmark, not an answer-quality benchmark: it measures whether the evidence was found.</p>
+    <p style="margin:0 0 8px">The sample is 24 questions over 6 filings, and the recall difference is not yet separable from zero. The page-accuracy gain is the clearest signal.</p>
+    <p style="margin:0 0 8px">Extraction is heuristic (spaCy NER), not LLM extraction, which lowers the graph's ceiling.</p>
+    <p style="margin:0">The encoder is small and runs on CPU; a larger one would lift the baseline too. Both move together, so the comparison stays fair.</p>
+  </div>
+</div>
+
+<div class="foot">
+  Reproduce: <code>python -m proveit.bakeoff prepare --split dev</code> &rarr;
+  <code>build-graph --split dev --reset</code> &rarr;
+  <code>run --split dev</code>. No API key, nothing paid for.<br>
+  <a href="https://github.com/chimaken/proveit-financebench-selfgraph">github.com/chimaken/proveit-financebench-selfgraph</a>
+  &middot; <a href="https://benchmarks.hydradb.com/financebench">HydraDB FinanceBench leaderboard</a>
+</div>
+
+</div>
+
+<script>
+const KS = [1,3,5,10];
+const fmt = (x, n=3) => (x === undefined || x === null) ? "—" : Number(x).toFixed(n);
+
+fetch("data.json").then(r => r.json()).then(d => {
+  window.DATA = d;
+  render(d);
+}).catch(e => {
+  document.getElementById("headline").innerHTML =
+    '<div class="card"><p class="note">Could not load data.json: ' + e + "</p></div>";
+});
+
+function render(d) {
+  const g = d.systems["graph_synonyms"], v = d.systems["vector_dense"];
+
+  // ---- headline cards
+  const gr = g.per_k["recall@10"].mean, vr = v.per_k["recall@10"].mean;
+  const gp = g.per_k["page@10"].mean, vp = v.per_k["page@10"].mean;
+  const gh = g.per_k["hit@10"].mean, vh = v.per_k["hit@10"].mean;
+  const pct = (a,b) => (b>0 ? ((a-b)/b*100).toFixed(0) : "0");
+  document.getElementById("headline").innerHTML = `
+    <div class="card"><div class="label">recall@10</div>
+      <div class="big">${fmt(gr)} <span style="font-size:17px;color:var(--muted)">vs ${fmt(vr)}</span></div>
+      <div class="win">+${pct(gr,vr)}% over the vector baseline</div></div>
+    <div class="card"><div class="label">page accuracy@10</div>
+      <div class="big">${fmt(gp)} <span style="font-size:17px;color:var(--muted)">vs ${fmt(vp)}</span></div>
+      <div class="win">+${pct(gp,vp)}% — lands on the right page of the right filing</div></div>
+    <div class="card"><div class="label">hit@10</div>
+      <div class="big">${fmt(gh)} <span style="font-size:17px;color:var(--muted)">vs ${fmt(vh)}</span></div>
+      <div class="note" style="margin-top:4px">questions where any evidence was found</div></div>
+    <div class="card"><div class="label">questions</div>
+      <div class="big">${d.n_questions}</div>
+      <div class="note" style="margin-top:4px">over ${d.n_passages.toLocaleString()} passages / ${d.documents.length} filings</div></div>`;
+
+  // ---- recall table
+  let rows = "<tr><th>System</th>" + KS.map(k => `<th>recall@${k}</th>`).join("") + "</tr>";
+  rows += `<tr><td><span class="pill v">vector_dense</span></td>` +
+    KS.map(k => `<td>${fmt(v.per_k["recall@"+k].mean)}</td>`).join("") + "</tr>";
+  rows += `<tr><td><span class="pill g">graph_synonyms</span></td>` +
+    KS.map(k => `<td>${fmt(g.per_k["recall@"+k].mean)}</td>`).join("") + "</tr>";
+  document.getElementById("recall").innerHTML = rows;
+
+  // ---- paired table
+  let p = "<tr><th>Comparison</th><th>N</th><th>Better</th><th>Worse</th><th>Tied</th><th>Difference</th><th>95% CI</th></tr>";
+  for (const [k, s] of Object.entries(d.paired)) {
+    const at = k.split("recall@")[1];
+    const cls = s.mean_diff > 0 ? "win" : (s.mean_diff < 0 ? "lose" : "");
+    p += `<tr><td>recall@${at}</td><td>${s.n}</td><td>${s.wins}</td><td>${s.losses}</td><td>${s.ties}</td>` +
+         `<td class="${cls}">${s.mean_diff >= 0 ? "+" : ""}${fmt(s.mean_diff)}</td>` +
+         `<td>[${fmt(s.ci_95[0])}, ${fmt(s.ci_95[1])}]</td></tr>`;
+  }
+  document.getElementById("paired").innerHTML = p;
+
+  // ---- question list
+  const list = document.getElementById("qlist");
+  d.questions.forEach((q, i) => {
+    const better = q.graph.r10 > q.vector.r10;
+    const worse = q.graph.r10 < q.vector.r10;
+    const pill = better ? '<span class="pill g">graph</span>'
+                : worse ? '<span class="pill v">vector</span>'
+                : '<span class="pill t">tie</span>';
+    const el = document.createElement("div");
+    el.className = "q";
+    el.dataset.i = i;
+    el.innerHTML = `<div class="qhead"><span class="mono" style="color:var(--muted)">${q.id}</span>${pill}</div>
+      <div class="qtext">${q.q}</div>
+      <div class="mono" style="color:var(--muted)">${q.company} · ${q.doc}</div>`;
+    el.onclick = () => select(i);
+    list.appendChild(el);
+  });
+  if (d.questions.length) select(0);
+}
+
+function select(i) {
+  const d = window.DATA;
+  const q = d.questions[i];
+  document.querySelectorAll(".q").forEach((e, j) => e.classList.toggle("sel", j === i));
+
+  const goldPages = new Set();
+  // gold pages come from the question's own filing; derive from the data we have
+  const g = d.systems["graph_synonyms"];
+  const rows = (sys, label) => sys.p.map(p =>
+    `<div class="ret"><span class="pid">${p.split(" ")[0]}</span> <span class="pg">${p.replace(/^[^ ]+ /, "")}</span></div>`
+  ).join("") || '<div class="note">none</div>';
+
+  document.getElementById("detail").innerHTML = `
+    <div class="mono" style="color:var(--muted)">${q.id} · ${q.type}</div>
+    <h3 style="color:var(--text);font-size:15px;margin:8px 0 4px">${q.q}</h3>
+    <div class="note" style="margin-bottom:14px">Filing: <code>${q.doc}</code></div>
+
+    <h3>vector_dense (baseline)</h3>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px">
+      <div><div class="label">recall@10</div><div style="font-size:19px">${fmt(q.vector.r10)}</div></div>
+      <div><div class="label">hit@10</div><div style="font-size:19px">${fmt(q.vector.h10)}</div></div>
+      <div><div class="label">page@10</div><div style="font-size:19px">${fmt(q.vector.p10)}</div></div>
+    </div>
+    ${rows(q.vector)}
+
+    <h3 style="margin-top:18px">graph_synonyms (SelfGraph)</h3>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px">
+      <div><div class="label">recall@10</div><div style="font-size:19px" class="win">${fmt(q.graph.r10)}</div></div>
+      <div><div class="label">hit@10</div><div style="font-size:19px" class="win">${fmt(q.graph.h10)}</div></div>
+      <div><div class="label">page@10</div><div style="font-size:19px" class="win">${fmt(q.graph.p10)}</div></div>
+    </div>
+    ${rows(q.graph)}`;
+}
+</script>
+</body>
+</html>

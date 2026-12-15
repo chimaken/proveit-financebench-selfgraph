@@ -1,0 +1,1041 @@
+{
+ "split": "dev-subset",
+ "n_questions": 24,
+ "n_passages": 1861,
+ "documents": [
+  "BOEING_2022_10K",
+  "AMERICANEXPRESS_2022_10K",
+  "PEPSICO_2022_10K",
+  "AMD_2022_10K",
+  "Pfizer_2023Q2_10Q",
+  "BESTBUY_2024Q2_10Q"
+ ],
+ "systems": {
+  "vector_dense": {
+   "per_k": {
+    "recall@1": {
+     "mean": 0.14083370271867612,
+     "ci_95": [
+      0.050184692671394804,
+      0.24841533687943262
+     ]
+    },
+    "hit@1": {
+     "mean": 0.4166666666666667,
+     "ci_95": [
+      0.20833333333333334,
+      0.625
+     ]
+    },
+    "page@1": {
+     "mean": 0.0,
+     "ci_95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall@3": {
+     "mean": 0.30359669696438313,
+     "ci_95": [
+      0.1636241086041618,
+      0.45745817421349333
+     ]
+    },
+    "hit@3": {
+     "mean": 0.625,
+     "ci_95": [
+      0.4166666666666667,
+      0.8333333333333334
+     ]
+    },
+    "page@3": {
+     "mean": 0.08333333333333333,
+     "ci_95": [
+      0.0,
+      0.20833333333333334
+     ]
+    },
+    "recall@5": {
+     "mean": 0.4198566445809093,
+     "ci_95": [
+      0.2657626778207191,
+      0.5772634391317902
+     ]
+    },
+    "hit@5": {
+     "mean": 0.75,
+     "ci_95": [
+      0.5833333333333334,
+      0.9166666666666666
+     ]
+    },
+    "page@5": {
+     "mean": 0.1875,
+     "ci_95": [
+      0.041666666666666664,
+      0.3541666666666667
+     ]
+    },
+    "recall@10": {
+     "mean": 0.5526924609860311,
+     "ci_95": [
+      0.40298545256891627,
+      0.7012145948805054
+     ]
+    },
+    "hit@10": {
+     "mean": 0.8333333333333334,
+     "ci_95": [
+      0.6666666666666666,
+      0.9583333333333334
+     ]
+    },
+    "page@10": {
+     "mean": 0.20833333333333334,
+     "ci_95": [
+      0.0625,
+      0.375
+     ]
+    }
+   },
+   "by_type": {
+    "domain-relevant": 0.5509375224448754,
+    "metrics-generated": 0.6808510638297872,
+    "novel-generated": 0.5291666666666667
+   }
+  },
+  "graph_synonyms": {
+   "per_k": {
+    "recall@1": {
+     "mean": 0.20882532619567196,
+     "ci_95": [
+      0.08534719380796509,
+      0.349394208037825
+     ]
+    },
+    "hit@1": {
+     "mean": 0.4583333333333333,
+     "ci_95": [
+      0.25,
+      0.6666666666666666
+     ]
+    },
+    "page@1": {
+     "mean": 0.020833333333333332,
+     "ci_95": [
+      0.0,
+      0.0625
+     ]
+    },
+    "recall@3": {
+     "mean": 0.3173521642017418,
+     "ci_95": [
+      0.16797800851109676,
+      0.4809931184012066
+     ]
+    },
+    "hit@3": {
+     "mean": 0.6666666666666666,
+     "ci_95": [
+      0.4583333333333333,
+      0.8333333333333334
+     ]
+    },
+    "page@3": {
+     "mean": 0.10416666666666667,
+     "ci_95": [
+      0.0,
+      0.22916666666666666
+     ]
+    },
+    "recall@5": {
+     "mean": 0.435120783515261,
+     "ci_95": [
+      0.28204785562615664,
+      0.5914557755726404
+     ]
+    },
+    "hit@5": {
+     "mean": 0.7916666666666666,
+     "ci_95": [
+      0.625,
+      0.9583333333333334
+     ]
+    },
+    "page@5": {
+     "mean": 0.16666666666666666,
+     "ci_95": [
+      0.041666666666666664,
+      0.3125
+     ]
+    },
+    "recall@10": {
+     "mean": 0.6178520354541162,
+     "ci_95": [
+      0.46378536070729437,
+      0.7712384872115785
+     ]
+    },
+    "hit@10": {
+     "mean": 0.875,
+     "ci_95": [
+      0.75,
+      1.0
+     ]
+    },
+    "page@10": {
+     "mean": 0.3263888888888889,
+     "ci_95": [
+      0.16666666666666666,
+      0.5
+     ]
+    }
+   },
+   "by_type": {
+    "domain-relevant": 0.543993078000431,
+    "metrics-generated": 0.7127659574468085,
+    "novel-generated": 0.6875
+   }
+  }
+ },
+ "paired": {
+  "graph_synonyms_vs_vector_dense_recall@1": {
+   "n": 24,
+   "wins": 7,
+   "losses": 3,
+   "ties": 14,
+   "mean_diff": 0.06799162347699582,
+   "ci_95": [
+    -0.04943114657210403,
+    0.20323212174940897
+   ]
+  },
+  "graph_synonyms_vs_vector_dense_recall@3": {
+   "n": 24,
+   "wins": 6,
+   "losses": 6,
+   "ties": 12,
+   "mean_diff": 0.013755467237358666,
+   "ci_95": [
+    -0.13759888161483905,
+    0.16753200615352523
+   ]
+  },
+  "graph_synonyms_vs_vector_dense_recall@5": {
+   "n": 24,
+   "wins": 6,
+   "losses": 5,
+   "ties": 13,
+   "mean_diff": 0.015264138934351697,
+   "ci_95": [
+    -0.1020157074013457,
+    0.1428128977995999
+   ]
+  },
+  "graph_synonyms_vs_vector_dense_recall@10": {
+   "n": 24,
+   "wins": 6,
+   "losses": 1,
+   "ties": 17,
+   "mean_diff": 0.06515957446808511,
+   "ci_95": [
+    -0.02511820330969267,
+    0.17361111111111113
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "financebench_id_00222",
+   "q": "Does AMD have a reasonably healthy liquidity profile based on its quick ratio for FY22? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+   "company": "AMD",
+   "doc": "AMD_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 0.0588,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "AMERICANEXPRESS_2022_10K_p28 (16-16)",
+     "AMERICANEXPRESS_2022_10K_p140 (64-65)",
+     "AMERICANEXPRESS_2022_10K_p25 (15-15)",
+     "AMERICANEXPRESS_2022_10K_p89 (35-36)",
+     "AMERICANEXPRESS_2022_10K_p138 (63-64)"
+    ]
+   },
+   "vector": {
+    "r10": 0.0588,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "AMERICANEXPRESS_2022_10K_p149 (70-71)",
+     "AMERICANEXPRESS_2022_10K_p28 (16-16)",
+     "AMERICANEXPRESS_2022_10K_p148 (69-70)",
+     "AMD_2022_10K_p4 (4-4)",
+     "AMERICANEXPRESS_2022_10K_p169 (79-79)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00283",
+   "q": "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?",
+   "company": "Pfizer",
+   "doc": "Pfizer_2023Q2_10Q",
+   "type": "novel-generated",
+   "graph": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 1.0,
+    "r1": 0.0,
+    "p": [
+     "Pfizer_2023Q2_10Q_p104 (50-50)",
+     "Pfizer_2023Q2_10Q_p82 (40-41)",
+     "Pfizer_2023Q2_10Q_p83 (41-41)",
+     "Pfizer_2023Q2_10Q_p92 (44-44)",
+     "Pfizer_2023Q2_10Q_p18 (14-15)"
+    ]
+   },
+   "vector": {
+    "r10": 0.5,
+    "h10": 1.0,
+    "p10": 1.0,
+    "r1": 0.0,
+    "p": [
+     "Pfizer_2023Q2_10Q_p85 (41-42)",
+     "Pfizer_2023Q2_10Q_p104 (50-50)",
+     "Pfizer_2023Q2_10Q_p13 (13-13)",
+     "BOEING_2022_10K_p155 (91-92)",
+     "Pfizer_2023Q2_10Q_p80 (40-40)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00288",
+   "q": "Was there any drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024?",
+   "company": "Best Buy",
+   "doc": "BESTBUY_2024Q2_10Q",
+   "type": "novel-generated",
+   "graph": {
+    "r10": 0.125,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0833,
+    "p": [
+     "BESTBUY_2024Q2_10Q_p35 (20-21)",
+     "PEPSICO_2022_10K_p204 (111-112)",
+     "AMD_2022_10K_p123 (51-51)",
+     "BOEING_2022_10K_p78 (42-42)",
+     "AMERICANEXPRESS_2022_10K_p246 (122-123)"
+    ]
+   },
+   "vector": {
+    "r10": 0.125,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0417,
+    "p": [
+     "PEPSICO_2022_10K_p204 (111-112)",
+     "BOEING_2022_10K_p78 (42-42)",
+     "AMERICANEXPRESS_2022_10K_p246 (122-123)",
+     "BOEING_2022_10K_p81 (43-44)",
+     "BOEING_2022_10K_p79 (42-43)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00460",
+   "q": "Was there any change in the number of Best Buy stores between Q2 of FY2024 and FY2023?",
+   "company": "Best Buy",
+   "doc": "BESTBUY_2024Q2_10Q",
+   "type": "novel-generated",
+   "graph": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.6,
+    "p": [
+     "BESTBUY_2024Q2_10Q_p31 (18-19)",
+     "BESTBUY_2024Q2_10Q_p28 (17-18)",
+     "BESTBUY_2024Q2_10Q_p27 (17-17)",
+     "BESTBUY_2024Q2_10Q_p46 (24-25)",
+     "BESTBUY_2024Q2_10Q_p2 (2-3)"
+    ]
+   },
+   "vector": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.6,
+    "p": [
+     "BESTBUY_2024Q2_10Q_p31 (18-19)",
+     "BESTBUY_2024Q2_10Q_p28 (17-18)",
+     "BESTBUY_2024Q2_10Q_p27 (17-17)",
+     "PEPSICO_2022_10K_p157 (82-83)",
+     "Pfizer_2023Q2_10Q_p102 (49-49)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00464",
+   "q": "Is Boeing's business subject to cyclicality?",
+   "company": "Boeing",
+   "doc": "BOEING_2022_10K",
+   "type": "novel-generated",
+   "graph": {
+    "r10": 0.0,
+    "h10": 0.0,
+    "p10": 1.0,
+    "r1": 0.0,
+    "p": [
+     "BOEING_2022_10K_p4 (3-4)",
+     "BOEING_2022_10K_p43 (22-22)",
+     "BOEING_2022_10K_p76 (41-41)",
+     "BOEING_2022_10K_p192 (118-119)",
+     "BOEING_2022_10K_p206 (128-128)"
+    ]
+   },
+   "vector": {
+    "r10": 0.0,
+    "h10": 0.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "BOEING_2022_10K_p4 (3-4)",
+     "BOEING_2022_10K_p76 (41-41)",
+     "BOEING_2022_10K_p74 (39-40)",
+     "BOEING_2022_10K_p57 (30-31)",
+     "BOEING_2022_10K_p43 (22-22)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00476",
+   "q": "Which debt securities are registered to trade on a national securities exchange under American Express' name as of 2022?",
+   "company": "American Express",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 0.7143,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "AMERICANEXPRESS_2022_10K_p454 (251-252)",
+     "AMERICANEXPRESS_2022_10K_p104 (40-41)",
+     "AMERICANEXPRESS_2022_10K_p4 (3-4)",
+     "AMERICANEXPRESS_2022_10K_p302 (157-158)",
+     "PEPSICO_2022_10K_p0 (1-1)"
+    ]
+   },
+   "vector": {
+    "r10": 0.7143,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "AMERICANEXPRESS_2022_10K_p454 (251-252)",
+     "AMERICANEXPRESS_2022_10K_p297 (153-154)",
+     "AMERICANEXPRESS_2022_10K_p104 (40-41)",
+     "PEPSICO_2022_10K_p0 (1-1)",
+     "AMERICANEXPRESS_2022_10K_p150 (70-71)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00494",
+   "q": "What production rate changes is Boeing forecasting for FY2023?",
+   "company": "Boeing",
+   "doc": "BOEING_2022_10K",
+   "type": "novel-generated",
+   "graph": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 1.0,
+    "p": [
+     "BOEING_2022_10K_p17 (9-10)",
+     "BOEING_2022_10K_p65 (35-35)",
+     "BOEING_2022_10K_p154 (91-91)",
+     "BOEING_2022_10K_p66 (35-36)",
+     "BOEING_2022_10K_p61 (32-33)"
+    ]
+   },
+   "vector": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.2,
+    "p": [
+     "BOEING_2022_10K_p65 (35-35)",
+     "BOEING_2022_10K_p17 (9-10)",
+     "BOEING_2022_10K_p57 (30-31)",
+     "BOEING_2022_10K_p140 (80-81)",
+     "BOEING_2022_10K_p58 (31-32)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00517",
+   "q": "Are there any product categories / service categories that represent more than 20% of Boeing's revenue for FY2022?",
+   "company": "Boeing",
+   "doc": "BOEING_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.1667,
+    "p": [
+     "BOEING_2022_10K_p76 (41-41)",
+     "BOEING_2022_10K_p68 (36-37)",
+     "BOEING_2022_10K_p7 (5-5)",
+     "BOEING_2022_10K_p190 (116-117)",
+     "BESTBUY_2024Q2_10Q_p24 (16-16)"
+    ]
+   },
+   "vector": {
+    "r10": 0.8333,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.8333,
+    "p": [
+     "BOEING_2022_10K_p106 (62-63)",
+     "BOEING_2022_10K_p74 (39-40)",
+     "BOEING_2022_10K_p192 (118-119)",
+     "BOEING_2022_10K_p47 (24-25)",
+     "BOEING_2022_10K_p57 (30-31)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00585",
+   "q": "How does Boeing's effective tax rate in FY2022 compare to FY2021?",
+   "company": "Boeing",
+   "doc": "BOEING_2022_10K",
+   "type": "novel-generated",
+   "graph": {
+    "r10": 0.75,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0833,
+    "p": [
+     "BOEING_2022_10K_p79 (42-43)",
+     "AMD_2022_10K_p122 (50-51)",
+     "AMD_2022_10K_p181 (85-85)",
+     "AMD_2022_10K_p182 (85-86)",
+     "BOEING_2022_10K_p106 (62-63)"
+    ]
+   },
+   "vector": {
+    "r10": 0.6667,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.25,
+    "p": [
+     "AMD_2022_10K_p122 (50-51)",
+     "BOEING_2022_10K_p79 (42-43)",
+     "BOEING_2022_10K_p47 (24-25)",
+     "AMD_2022_10K_p181 (85-85)",
+     "BOEING_2022_10K_p134 (76-77)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00720",
+   "q": "What drove gross margin change as of the FY2022 for American Express? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+   "company": "American Express",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 0.4615,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0769,
+    "p": [
+     "AMERICANEXPRESS_2022_10K_p198 (91-92)",
+     "BESTBUY_2024Q2_10Q_p29 (18-18)",
+     "AMERICANEXPRESS_2022_10K_p111 (45-45)",
+     "AMERICANEXPRESS_2022_10K_p137 (63-63)",
+     "AMERICANEXPRESS_2022_10K_p113 (45-46)"
+    ]
+   },
+   "vector": {
+    "r10": 0.4615,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "AMERICANEXPRESS_2022_10K_p111 (45-45)",
+     "AMERICANEXPRESS_2022_10K_p137 (63-63)",
+     "AMERICANEXPRESS_2022_10K_p113 (45-46)",
+     "PEPSICO_2022_10K_p95 (45-45)",
+     "AMERICANEXPRESS_2022_10K_p130 (57-59)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00723",
+   "q": "Does AMEX have an improving operating margin profile as of 2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+   "company": "American Express",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 0.2308,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "BOEING_2022_10K_p57 (30-31)",
+     "AMERICANEXPRESS_2022_10K_p138 (63-64)",
+     "AMERICANEXPRESS_2022_10K_p456 (253-254)",
+     "AMERICANEXPRESS_2022_10K_p113 (45-46)",
+     "AMERICANEXPRESS_2022_10K_p457 (254-256)"
+    ]
+   },
+   "vector": {
+    "r10": 0.2308,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "AMERICANEXPRESS_2022_10K_p111 (45-45)",
+     "BOEING_2022_10K_p49 (25-26)",
+     "AMERICANEXPRESS_2022_10K_p138 (63-64)",
+     "BOEING_2022_10K_p57 (30-31)",
+     "BOEING_2022_10K_p74 (39-40)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00724",
+   "q": "For Pfizer, which geographic region had the biggest drop in Q22023 year over year revenues (on a percentage basis)?",
+   "company": "Pfizer",
+   "doc": "Pfizer_2023Q2_10Q",
+   "type": "novel-generated",
+   "graph": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "Pfizer_2023Q2_10Q_p13 (13-13)",
+     "Pfizer_2023Q2_10Q_p102 (49-49)",
+     "Pfizer_2023Q2_10Q_p98 (46-47)",
+     "Pfizer_2023Q2_10Q_p2 (4-4)",
+     "Pfizer_2023Q2_10Q_p101 (47-49)"
+    ]
+   },
+   "vector": {
+    "r10": 0.0,
+    "h10": 0.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "BESTBUY_2024Q2_10Q_p31 (18-19)",
+     "Pfizer_2023Q2_10Q_p86 (42-42)",
+     "BESTBUY_2024Q2_10Q_p27 (17-17)",
+     "Pfizer_2023Q2_10Q_p96 (45-46)",
+     "Pfizer_2023Q2_10Q_p13 (13-13)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_00735",
+   "q": "Has Pepsico reported any materially important ongoing legal battles from FY2022 and FY2021?",
+   "company": "PepsiCo",
+   "doc": "PEPSICO_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 1.0,
+    "p": [
+     "PEPSICO_2022_10K_p59 (26-27)",
+     "PEPSICO_2022_10K_p665 (503-503)",
+     "PEPSICO_2022_10K_p660 (499-501)",
+     "PEPSICO_2022_10K_p570 (442-443)",
+     "PEPSICO_2022_10K_p331 (202-203)"
+    ]
+   },
+   "vector": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "PEPSICO_2022_10K_p665 (503-503)",
+     "PEPSICO_2022_10K_p660 (499-501)",
+     "PEPSICO_2022_10K_p570 (442-443)",
+     "PEPSICO_2022_10K_p59 (26-27)",
+     "PEPSICO_2022_10K_p331 (202-203)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_01009",
+   "q": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+   "company": "PepsiCo",
+   "doc": "PEPSICO_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 0.5,
+    "h10": 1.0,
+    "p10": 0.5,
+    "r1": 0.0,
+    "p": [
+     "PEPSICO_2022_10K_p646 (488-489)",
+     "PEPSICO_2022_10K_p62 (28-28)",
+     "PEPSICO_2022_10K_p60 (27-27)",
+     "PEPSICO_2022_10K_p645 (488-488)",
+     "PEPSICO_2022_10K_p648 (490-491)"
+    ]
+   },
+   "vector": {
+    "r10": 0.5,
+    "h10": 1.0,
+    "p10": 0.5,
+    "r1": 0.0,
+    "p": [
+     "PEPSICO_2022_10K_p648 (490-491)",
+     "PEPSICO_2022_10K_p647 (489-490)",
+     "PEPSICO_2022_10K_p646 (488-489)",
+     "PEPSICO_2022_10K_p62 (28-28)",
+     "PEPSICO_2022_10K_p61 (27-28)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_01091",
+   "q": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+   "company": "Boeing",
+   "doc": "BOEING_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "BOEING_2022_10K_p68 (36-37)",
+     "BOEING_2022_10K_p213 (132-133)",
+     "BOEING_2022_10K_p4 (3-4)",
+     "BOEING_2022_10K_p39 (19-19)",
+     "BOEING_2022_10K_p54 (29-29)"
+    ]
+   },
+   "vector": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "BOEING_2022_10K_p282 (185-187)",
+     "BOEING_2022_10K_p186 (113-113)",
+     "BOEING_2022_10K_p2 (1-3)",
+     "BOEING_2022_10K_p32 (16-16)",
+     "BOEING_2022_10K_p68 (36-37)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_01198",
+   "q": "What drove revenue change as of the FY22 for AMD?",
+   "company": "AMD",
+   "doc": "AMD_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 0.25,
+    "h10": 1.0,
+    "p10": 1.0,
+    "r1": 0.0,
+    "p": [
+     "AMD_2022_10K_p5 (4-5)",
+     "AMD_2022_10K_p4 (4-4)",
+     "BOEING_2022_10K_p68 (36-37)",
+     "BESTBUY_2024Q2_10Q_p27 (17-17)",
+     "BESTBUY_2024Q2_10Q_p24 (16-16)"
+    ]
+   },
+   "vector": {
+    "r10": 0.75,
+    "h10": 1.0,
+    "p10": 1.0,
+    "r1": 0.25,
+    "p": [
+     "AMD_2022_10K_p119 (48-49)",
+     "BOEING_2022_10K_p47 (24-25)",
+     "BESTBUY_2024Q2_10Q_p25 (16-16)",
+     "Pfizer_2023Q2_10Q_p86 (42-42)",
+     "AMD_2022_10K_p118 (48-48)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_01279",
+   "q": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for AMD in FY22?",
+   "company": "AMD",
+   "doc": "AMD_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 1.0,
+    "r1": 0.5938,
+    "p": [
+     "AMD_2022_10K_p133 (58-60)",
+     "BESTBUY_2024Q2_10Q_p35 (20-21)",
+     "AMERICANEXPRESS_2022_10K_p152 (72-72)",
+     "AMD_2022_10K_p4 (4-4)",
+     "PEPSICO_2022_10K_p110 (52-53)"
+    ]
+   },
+   "vector": {
+    "r10": 0.75,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0312,
+    "p": [
+     "AMD_2022_10K_p4 (4-4)",
+     "AMD_2022_10K_p133 (58-60)",
+     "PEPSICO_2022_10K_p110 (52-53)",
+     "AMERICANEXPRESS_2022_10K_p152 (72-72)",
+     "BESTBUY_2024Q2_10Q_p35 (20-21)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_01290",
+   "q": "Who are the primary customers of Boeing as of FY2022?",
+   "company": "Boeing",
+   "doc": "BOEING_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 0.0,
+    "h10": 0.0,
+    "p10": 0.3333,
+    "r1": 0.0,
+    "p": [
+     "BOEING_2022_10K_p7 (5-5)",
+     "BOEING_2022_10K_p76 (41-41)",
+     "BOEING_2022_10K_p192 (118-119)",
+     "BOEING_2022_10K_p43 (22-22)",
+     "BOEING_2022_10K_p207 (128-129)"
+    ]
+   },
+   "vector": {
+    "r10": 0.0,
+    "h10": 0.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "BOEING_2022_10K_p7 (5-5)",
+     "BOEING_2022_10K_p56 (30-30)",
+     "BOEING_2022_10K_p43 (22-22)",
+     "BOEING_2022_10K_p208 (129-130)",
+     "BOEING_2022_10K_p207 (128-129)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_01351",
+   "q": "How much has the effective tax rate of American Express changed between FY2021 and FY2022?",
+   "company": "American Express",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "type": "domain-relevant",
+   "graph": {
+    "r10": 0.3125,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "AMD_2022_10K_p181 (85-85)",
+     "AMD_2022_10K_p182 (85-86)",
+     "AMERICANEXPRESS_2022_10K_p286 (145-146)",
+     "AMERICANEXPRESS_2022_10K_p289 (147-148)",
+     "PEPSICO_2022_10K_p158 (82-83)"
+    ]
+   },
+   "vector": {
+    "r10": 0.3125,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "PEPSICO_2022_10K_p158 (82-83)",
+     "BOEING_2022_10K_p134 (76-77)",
+     "AMERICANEXPRESS_2022_10K_p119 (49-50)",
+     "AMD_2022_10K_p122 (50-51)",
+     "AMERICANEXPRESS_2022_10K_p286 (145-146)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_01902",
+   "q": "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during Q2 of FY2024?",
+   "company": "Best Buy",
+   "doc": "BESTBUY_2024Q2_10Q",
+   "type": "novel-generated",
+   "graph": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 1.0,
+    "r1": 0.8333,
+    "p": [
+     "BESTBUY_2024Q2_10Q_p31 (18-19)",
+     "BESTBUY_2024Q2_10Q_p28 (17-18)",
+     "BESTBUY_2024Q2_10Q_p2 (2-3)",
+     "BESTBUY_2024Q2_10Q_p27 (17-17)",
+     "BESTBUY_2024Q2_10Q_p18 (14-14)"
+    ]
+   },
+   "vector": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 1.0,
+    "r1": 0.8333,
+    "p": [
+     "BESTBUY_2024Q2_10Q_p31 (18-19)",
+     "BESTBUY_2024Q2_10Q_p28 (17-18)",
+     "BESTBUY_2024Q2_10Q_p2 (2-3)",
+     "Pfizer_2023Q2_10Q_p102 (49-49)",
+     "BOEING_2022_10K_p74 (39-40)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_01981",
+   "q": "Was American Express able to retain card members during 2022?",
+   "company": "American Express",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "type": "novel-generated",
+   "graph": {
+    "r10": 0.0,
+    "h10": 0.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "AMERICANEXPRESS_2022_10K_p457 (254-256)",
+     "AMERICANEXPRESS_2022_10K_p8 (5-6)",
+     "AMERICANEXPRESS_2022_10K_p7 (5-5)",
+     "AMERICANEXPRESS_2022_10K_p16 (10-10)",
+     "AMERICANEXPRESS_2022_10K_p64 (29-29)"
+    ]
+   },
+   "vector": {
+    "r10": 0.0,
+    "h10": 0.0,
+    "p10": 0.0,
+    "r1": 0.0,
+    "p": [
+     "AMERICANEXPRESS_2022_10K_p16 (10-10)",
+     "AMERICANEXPRESS_2022_10K_p7 (5-5)",
+     "AMERICANEXPRESS_2022_10K_p342 (187-188)",
+     "AMERICANEXPRESS_2022_10K_p8 (5-6)",
+     "AMERICANEXPRESS_2022_10K_p454 (251-252)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_02419",
+   "q": "As of Q2'2023, is Pfizer spinning off any large business segments?",
+   "company": "Pfizer",
+   "doc": "Pfizer_2023Q2_10Q",
+   "type": "novel-generated",
+   "graph": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 1.0,
+    "r1": 0.0,
+    "p": [
+     "Pfizer_2023Q2_10Q_p13 (13-13)",
+     "Pfizer_2023Q2_10Q_p73 (37-37)",
+     "Pfizer_2023Q2_10Q_p102 (49-49)",
+     "Pfizer_2023Q2_10Q_p82 (40-41)",
+     "Pfizer_2023Q2_10Q_p2 (4-4)"
+    ]
+   },
+   "vector": {
+    "r10": 1.0,
+    "h10": 1.0,
+    "p10": 1.0,
+    "r1": 0.0,
+    "p": [
+     "Pfizer_2023Q2_10Q_p13 (13-13)",
+     "Pfizer_2023Q2_10Q_p153 (72-72)",
+     "BOEING_2022_10K_p74 (39-40)",
+     "Pfizer_2023Q2_10Q_p102 (49-49)",
+     "Pfizer_2023Q2_10Q_p85 (41-42)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_03620",
+   "q": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+   "company": "PepsiCo",
+   "doc": "PEPSICO_2022_10K",
+   "type": "metrics-generated",
+   "graph": {
+    "r10": 0.7447,
+    "h10": 1.0,
+    "p10": 0.5,
+    "r1": 0.1277,
+    "p": [
+     "PEPSICO_2022_10K_p149 (77-78)",
+     "PEPSICO_2022_10K_p68 (31-32)",
+     "PEPSICO_2022_10K_p204 (111-112)",
+     "BOEING_2022_10K_p192 (118-119)",
+     "PEPSICO_2022_10K_p128 (62-64)"
+    ]
+   },
+   "vector": {
+    "r10": 0.6809,
+    "h10": 1.0,
+    "p10": 0.0,
+    "r1": 0.1064,
+    "p": [
+     "PEPSICO_2022_10K_p140 (72-73)",
+     "PEPSICO_2022_10K_p202 (109-110)",
+     "PEPSICO_2022_10K_p90 (42-43)",
+     "PEPSICO_2022_10K_p68 (31-32)",
+     "BOEING_2022_10K_p78 (42-42)"
+    ]
+   }
+  },
+  {
+   "id": "financebench_id_04481",
+   "q": "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.",
+   "company": "PepsiCo",
+   "doc": "PEPSICO_2022_10K",
+   "type": "metrics-generated",
+   "graph": {
+    "r10": 0.6809,
+    "h10": 1.0,
+    "p10": 0.5,
+    "r1": 0.4468,
+    "p": [
+     "PEPSICO_2022_10K_p128 (62-64)",
+     "PEPSICO_2022_10K_p204 (111-112)",
+     "PEPSICO_2022_10K_p68 (31-32)",
+     "PEPSICO_2022_10K_p197 (106-107)",
+     "PEPSICO_2022_10K_p115 (55-56)"
+    ]
+   },
+   "vector": {
+    "r10": 0.6809,
+    "h10": 1.0,
+    "p10": 0.5,
+    "r1": 0.234,
+    "p": [
+     "PEPSICO_2022_10K_p68 (31-32)",
+     "PEPSICO_2022_10K_p204 (111-112)",
+     "PEPSICO_2022_10K_p653 (495-495)",
+     "PEPSICO_2022_10K_p233 (127-128)",
+     "PEPSICO_2022_10K_p128 (62-64)"
+    ]
+   }
+  }
+ ]
+}
