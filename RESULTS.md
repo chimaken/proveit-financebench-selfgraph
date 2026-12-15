@@ -49,8 +49,8 @@ Wall time per question:
 
 | System | mean seconds |
 |---|---:|
-| `vector_dense` | 1.01 |
-| `graph_synonyms` | 19.18 |
+| `vector_dense` | 1.27 |
+| `graph_synonyms` | 19.09 |
 
 ## Split: `dev-subset`
 

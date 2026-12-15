@@ -196,6 +196,7 @@ def cmd_run(args: argparse.Namespace) -> None:
         "split": args.split,
         "n_questions": len(questions),
         "n_passages": len(passages),
+        "documents": keep,
         "top_k": TOP_K,
         "context_budget_tokens": CONTEXT_BUDGET_TOKENS,
         "graph_depth": GRAPH_DEPTH,

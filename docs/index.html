@@ -215,7 +215,7 @@ function render(d) {
       <div class="note" style="margin-top:4px">questions where any evidence was found</div></div>
     <div class="card"><div class="label">questions</div>
       <div class="big">${d.n_questions}</div>
-      <div class="note" style="margin-top:4px">over ${d.n_passages.toLocaleString()} passages / ${d.documents.length} filings</div></div>`;
+      <div class="note" style="margin-top:4px">over ${d.n_passages.toLocaleString()} passages / ${(d.documents || []).length} filings</div></div>`;
 
   // ---- recall table
   let rows = "<tr><th>System</th>" + KS.map(k => `<th>recall@${k}</th>`).join("") + "</tr>";

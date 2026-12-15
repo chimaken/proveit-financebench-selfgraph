@@ -165,7 +165,7 @@ def run(
     # --- summary ----------------------------------------------------------
     payload = {
         "split": split,
-        "documents": keep,
+        "documents": keep_docs,
         "n_questions": len(questions),
         "n_passages": len(passages),
         "top_k": k,

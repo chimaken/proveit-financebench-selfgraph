@@ -2,7 +2,14 @@
  "split": "dev",
  "n_questions": 24,
  "n_passages": 1861,
- "documents": null,
+ "documents": [
+  "AMD_2022_10K",
+  "AMERICANEXPRESS_2022_10K",
+  "BESTBUY_2024Q2_10Q",
+  "BOEING_2022_10K",
+  "PEPSICO_2022_10K",
+  "Pfizer_2023Q2_10Q"
+ ],
  "systems": {
   "vector_dense": {
    "per_k": {
