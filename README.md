@@ -39,6 +39,33 @@ in [`RESULTS.md`](RESULTS.md). The intervals cross zero at this sample size
 (24 questions), and that is reported rather than hidden: see
 [Limitations](#limitations).
 
+### Answers: same LLM, same prompt, both systems
+
+The retrieval numbers above say whether the evidence was found. This says
+whether finding it changed the answer. Both systems' passages go through the
+**same** prompt and the **same** model (`openai/gpt-4o-mini` via OpenRouter,
+temperature 0).
+
+| System | Token F1 | Citation recall | Refusals | Latency s/question | Cost $/question |
+|---|---|---|---|---|---|
+| `vector_dense` | 0.256 | 0.344 | 7/24 | 2.59 | $0.000786 |
+| `graph_synonyms` | 0.215 | 0.286 | 10/24 | 1.91 | $0.000782 |
+
+**The retrieval win does not carry over to the answers on this sample**, and
+the write-up says so with the numbers that show why: the graph finds the gold
+passage slightly earlier when it finds it at all (median rank 0 against 0.5)
+and finds more evidence on 6 questions against 1, but on the 17 questions
+where both retrieve the same amount, the baseline's answers score better
+(token F1 0.243 against 0.190). Either the graph's extra passages dilute the
+context, or 24 questions is too small to tell.
+
+The headline claim in this repository is therefore the **retrieval** metric,
+which is what FinanceBench measures and what HydraDB publishes for it. The
+answer arm is reported as the tie-or-slight-loss it is.
+
+The whole benchmark cost $0.0376 of API spend, including every embedding call:
+under a tenth of a cent per question.
+
 ---
 
 ## Why this benchmark

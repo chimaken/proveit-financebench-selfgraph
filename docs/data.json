@@ -1242,6 +1242,7 @@
     "key_length": 73
    }
   },
+  "top_k": 10,
   "systems": {
    "vector_dense": {
     "n_questions": 24,

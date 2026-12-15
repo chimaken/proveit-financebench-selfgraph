@@ -111,6 +111,7 @@ def main() -> None:
     if answers:
         payload["answers"] = {
             "model": answers.get("model"),
+            "top_k": answers.get("top_k", 10),
             "systems": answers.get("systems"),
             "paired": answers.get("paired"),
         }

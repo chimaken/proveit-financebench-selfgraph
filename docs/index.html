@@ -242,7 +242,7 @@ function render(d) {
     const m = d.answers.model || {};
     document.getElementById("answers-model").innerHTML =
       `Model: <code>${m.model_id}</code> via ${m.provider} &middot; ${m.decoding} &middot; ` +
-      `${d.n_questions} questions &middot; top-k ${d.top_k} &middot; the same model and the same prompt answer for both systems`;
+      `${d.n_questions} questions &middot; top-k ${(d.answers && d.answers.top_k) || d.top_k || 10} &middot; the same model and the same prompt answer for both systems`;
     let a = "<tr><th>System</th><th>Token F1</th><th>Citation recall</th><th>Latency s/question</th><th>Cost $/question</th></tr>";
     for (const [name, s] of Object.entries(d.answers.systems)) {
       a += `<tr><td><span class="pill ${name === "graph_synonyms" ? "g" : "v"}">${name}</span></td>` +
