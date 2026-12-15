@@ -1,0 +1,22 @@
+{
+  "benchmark": "FinanceBench public sample",
+  "source": "https://huggingface.co/datasets/PatronusAI/financebench",
+  "license": "CC BY-NC 4.0",
+  "source_file": "data/raw/financebench/financebench_merged.jsonl",
+  "source_rows": 150,
+  "dev_rows": 100,
+  "test_rows": 50,
+  "split_seed": "sha256:sg:<financebench_id>",
+  "allocation": {
+    "metrics-generated": {"dev": 34, "test": 16},
+    "domain-relevant": {"dev": 33, "test": 17},
+    "novel-generated": {"dev": 33, "test": 17}
+  },
+  "dev_sha256": "0cc9dae6a6a343e60ed152173041d073a2ba83c20658f05412b0df88609aa777",
+  "test_sha256": "a4650ecab567a924470bd803afbbe7dc26aa662401d2e16e975ba4b0432d14bd",
+  "notes": [
+    "This is the public 150-question sample, not the full proprietary FinanceBench set.",
+    "Use only for non-commercial research/demo unless the dataset provider grants additional rights.",
+    "Do not tune schema, prompts, or headline slices on the frozen test split."
+  ]
+}

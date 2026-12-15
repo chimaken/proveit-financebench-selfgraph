@@ -1,0 +1,21 @@
+# Build artefacts: reproduce with the commands in the README.
+data/pdfs/
+data/embeddings/
+data/graph/
+data/raw/
+data/*.kuzu
+data/*.kuzu.wal
+data/*.kuzu.lock
+data/corpus/*_passages.jsonl
+data/corpus/*_documents.jsonl
+data/corpus/*_chunks.jsonl
+data/corpus/*.log
+data/graph/*.log
+_research/selfgraph/
+_research/*.txt
+_research/*.log
+.pytest_cache/
+.pytest_tmp/
+__pycache__/
+*.pyc
+.venv/

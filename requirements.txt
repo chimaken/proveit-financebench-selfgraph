@@ -1,0 +1,6 @@
+selfgraph[kuzu,ner]==0.3.0
+sentence-transformers>=3.0
+numpy>=1.26
+pypdfium2>=4.0
+pypdf>=4.0
+pytest>=8,<10

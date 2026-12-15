@@ -1,0 +1,235 @@
+{
+  "split": "test",
+  "documents_referenced": 37,
+  "documents_indexed": 37,
+  "documents_failed": [],
+  "total_passages": 10815,
+  "chunk_size_tokens": 512,
+  "chunk_overlap_tokens": 64,
+  "passages_sha256": "adcc0a85268af142374c863afb21995bd37eecdd068c56cd2ff571846cf3674a",
+  "documents_sha256": "ec53842d64bcb5d83179eb0abbce2fe61921968735cbfa8899bc4c0eaa245182",
+  "documents": [
+    {
+      "doc_id": "3M_2022_10K",
+      "pages": 252,
+      "passages": 523,
+      "bytes": 1655681
+    },
+    {
+      "doc_id": "3M_2023Q2_10Q",
+      "pages": 92,
+      "passages": 200,
+      "bytes": 5287301
+    },
+    {
+      "doc_id": "ADOBE_2017_10K",
+      "pages": 107,
+      "passages": 227,
+      "bytes": 4028448
+    },
+    {
+      "doc_id": "ADOBE_2022_10K",
+      "pages": 99,
+      "passages": 212,
+      "bytes": 620288
+    },
+    {
+      "doc_id": "AES_2022_10K",
+      "pages": 255,
+      "passages": 547,
+      "bytes": 4479324
+    },
+    {
+      "doc_id": "AMAZON_2017_10K",
+      "pages": 85,
+      "passages": 166,
+      "bytes": 627047
+    },
+    {
+      "doc_id": "AMCOR_2023Q4_EARNINGS",
+      "pages": 14,
+      "passages": 25,
+      "bytes": 244702
+    },
+    {
+      "doc_id": "AMCOR_2023_10K",
+      "pages": 156,
+      "passages": 274,
+      "bytes": 1108309
+    },
+    {
+      "doc_id": "AMD_2015_10K",
+      "pages": 215,
+      "passages": 426,
+      "bytes": 2474122
+    },
+    {
+      "doc_id": "AMD_2022_10K",
+      "pages": 121,
+      "passages": 234,
+      "bytes": 5122473
+    },
+    {
+      "doc_id": "AMERICANEXPRESS_2022_10K",
+      "pages": 260,
+      "passages": 465,
+      "bytes": 2436166
+    },
+    {
+      "doc_id": "BESTBUY_2017_10K",
+      "pages": 108,
+      "passages": 196,
+      "bytes": 776434
+    },
+    {
+      "doc_id": "BESTBUY_2023_10K",
+      "pages": 75,
+      "passages": 165,
+      "bytes": 703034
+    },
+    {
+      "doc_id": "BLOCK_2020_10K",
+      "pages": 158,
+      "passages": 308,
+      "bytes": 1159158
+    },
+    {
+      "doc_id": "BOEING_2022_10K",
+      "pages": 189,
+      "passages": 288,
+      "bytes": 1366995
+    },
+    {
+      "doc_id": "COCACOLA_2017_10K",
+      "pages": 197,
+      "passages": 416,
+      "bytes": 1790599
+    },
+    {
+      "doc_id": "COSTCO_2021_10K",
+      "pages": 76,
+      "passages": 126,
+      "bytes": 765319
+    },
+    {
+      "doc_id": "CVSHEALTH_2018_10K",
+      "pages": 390,
+      "passages": 807,
+      "bytes": 1868195
+    },
+    {
+      "doc_id": "GENERALMILLS_2020_10K",
+      "pages": 127,
+      "passages": 245,
+      "bytes": 2342475
+    },
+    {
+      "doc_id": "GENERALMILLS_2022_10K",
+      "pages": 119,
+      "passages": 227,
+      "bytes": 1083414
+    },
+    {
+      "doc_id": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+      "pages": 24,
+      "passages": 27,
+      "bytes": 729392
+    },
+    {
+      "doc_id": "JOHNSON_JOHNSON_2022_10K",
+      "pages": 151,
+      "passages": 297,
+      "bytes": 1941368
+    },
+    {
+      "doc_id": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+      "pages": 24,
+      "passages": 26,
+      "bytes": 1212840
+    },
+    {
+      "doc_id": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "pages": 27,
+      "passages": 32,
+      "bytes": 455282
+    },
+    {
+      "doc_id": "JPMORGAN_2022Q2_10Q",
+      "pages": 197,
+      "passages": 359,
+      "bytes": 2290421
+    },
+    {
+      "doc_id": "LOCKHEEDMARTIN_2020_10K",
+      "pages": 132,
+      "passages": 296,
+      "bytes": 1372193
+    },
+    {
+      "doc_id": "MGMRESORTS_2018_10K",
+      "pages": 187,
+      "passages": 379,
+      "bytes": 1421540
+    },
+    {
+      "doc_id": "NETFLIX_2015_10K",
+      "pages": 72,
+      "passages": 132,
+      "bytes": 578489
+    },
+    {
+      "doc_id": "NIKE_2021_10K",
+      "pages": 109,
+      "passages": 228,
+      "bytes": 877882
+    },
+    {
+      "doc_id": "PEPSICO_2021_10K",
+      "pages": 549,
+      "passages": 634,
+      "bytes": 2139398
+    },
+    {
+      "doc_id": "PEPSICO_2022_10K",
+      "pages": 503,
+      "passages": 666,
+      "bytes": 2993516
+    },
+    {
+      "doc_id": "PFIZER_2021_10K",
+      "pages": 143,
+      "passages": 392,
+      "bytes": 1171782
+    },
+    {
+      "doc_id": "ULTABEAUTY_2023Q4_EARNINGS",
+      "pages": 9,
+      "passages": 11,
+      "bytes": 99758
+    },
+    {
+      "doc_id": "ULTABEAUTY_2023_10K",
+      "pages": 105,
+      "passages": 179,
+      "bytes": 4954215
+    },
+    {
+      "doc_id": "VERIZON_2021_10K",
+      "pages": 120,
+      "passages": 275,
+      "bytes": 2098068
+    },
+    {
+      "doc_id": "VERIZON_2022_10K",
+      "pages": 124,
+      "passages": 275,
+      "bytes": 2315268
+    },
+    {
+      "doc_id": "WALMART_2018_10K",
+      "pages": 303,
+      "passages": 530,
+      "bytes": 1599075
+    }
+  ]
+}
