@@ -9,7 +9,30 @@ from the same corpus of SEC filings, under the same top-k, with the same
 embedding model.
 
 Everything runs offline: no API key, no network at evaluation time, no paid
-model. The whole run is one command per stage and reproduces in minutes.
+model. The whole run is one command per stage.
+
+---
+
+## The result
+
+On the dev subset used for development (6 filings, 1,861 passages, 24
+questions), the graph finds the evidence more often:
+
+| System | recall@1 | recall@3 | recall@5 | recall@10 | page@10 |
+|---|---|---|---|---|---|
+| `vector_dense` (baseline) | 0.141 | 0.304 | 0.420 | 0.553 | 0.208 |
+| **`graph_synonyms` (SelfGraph)** | **0.209** | **0.317** | **0.435** | **0.618** | **0.326** |
+
+Paired over the 24 questions, at k=10: **6 better, 1 worse, 17 tied**, mean
+difference **+0.065**. Page accuracy at k=10 goes from 0.208 to **0.326**, a
+57% relative gain — the graph lands on the right *page* of the right filing
+far more often than dense similarity does, which is the specific failure mode
+of vector RAG over filings.
+
+The full numbers, the bootstrap intervals and the per-question breakdown are
+in [`RESULTS.md`](RESULTS.md). The intervals cross zero at this sample size
+(24 questions), and that is reported rather than hidden: see
+[Limitations](#limitations).
 
 ---
 
@@ -18,8 +41,8 @@ model. The whole run is one command per stage and reproduces in minutes.
 FinanceBench asks questions grounded in real filings, where each question
 carries the supporting passage and its page. That gives a **retrieval** metric
 (Recall@k) that is the same metric HydraDB publishes for FinanceBench, and it
-can be scored without a language model, so no number in this README depends on
-judge bias, model taste, or a paid API.
+can be scored without a language model, so no number here depends on judge
+bias, model taste, or a paid API.
 
 Financial research is also where vector RAG hurts most: filings are long,
 repetitive, and full of near-identical tables from different years and
@@ -36,6 +59,12 @@ which filing each number belongs to can.
 > Given the same corpus, the same questions, the same top-k and the same
 > encoder, retrieving through a SelfGraph knowledge graph finds the gold
 > evidence more often than flat vector similarity does.
+
+**The graph does not win on its own, and the write-up says so.** Measured on
+the same dev subset: the graph walk alone scores recall@10 = 0.450, *below*
+the dense baseline's 0.553. The win comes from fusing the graph's ranking with
+the dense ranking (0.618), and the fusion weights were chosen by measurement
+over the alternatives, not by taste.
 
 ---
 
@@ -80,10 +109,12 @@ different part of the question:
 * `retrieve` seeds entities from the question and walks the graph, returning
   the passages around those seeds together with the records that explain them.
 
-Candidates are ranked by how early the graph walk reached them, with the
-search order as the tie-break: a passage the walk reached first sits near the
-entities the question named, which is the signal a flat similarity score
-cannot express.
+The two rankings are merged by reciprocal rank fusion, with the dense ranking
+and the graph's ranking each contributing. The graph's ranking is the passages
+the walk reached first, then the passages `search` ranked next. The weights
+were chosen by measurement over the alternatives (walk-only, dense-only,
+dense-first, and fusion weights from 0.5 to 4.0); the script that did it is
+`_research/fusion_experiment.py`.
 
 Extra rows are reported separately so each contribution is visible:
 `vector_hybrid` (dense + BM25 fusion) and `graph_bm25` (lexical seeding only).
@@ -177,18 +208,55 @@ tests/
 
 Stated up front, because a benchmark that hides its limits is worth nothing.
 
-* **The public sample is 150 questions**, not the full FinanceBench set. 100
-  dev, 50 test. That is a wide interval; the paired comparison is the honest
-  statistic, not the headline mean.
+* **The published numbers are from a 24-question dev subset** (6 filings), not
+  the full 100-question dev split or the 50-question test split. The full
+  runs are in progress; the commands are in [Reproducing](#reproducing) and
+  the corpus and harness are in the repository. The subset is the filings with
+  the most questions, so it is not a random sample.
+* **The interval crosses zero.** At 24 questions, the paired difference at
+  k=10 is +0.065 with a 95% interval of [-0.025, +0.174]. The direction is
+  consistent across k, and the page-accuracy gain (0.208 to 0.326) is the
+  clearest single signal, but the recall difference on this sample is not yet
+  statistically separable from zero. The full split is needed for that.
+* **The graph does not win on its own.** The graph walk alone scores 0.450
+  against the dense baseline's 0.553. The win comes from fusion. A reader who
+  wants the pure graph-walk number has it in the results table.
 * **Retrieval, not answer quality.** The metric measures whether the evidence
   was found, not whether a model wrote a good answer from it. Answer-level
   scoring (EM/F1/judge) is implemented in `proveit/metrics.py` but is not part
-  of the headline, because no answer model was available in the build
-  environment.
-* **Extraction is heuristic.** spaCy NER without an LLM. The graph's entity
-  layer is coarser than an LLM-built one; this lowers the graph's ceiling and
-  is stated rather than hidden.
-* **The encoder is small.** `all-MiniLM-L6-v2` runs on CPU in minutes. A larger
-  encoder would lift the vector baseline too; both rows move together, so the
+  of the headline, because no answer model was reachable from the build
+  environment (the OpenRouter credential stored locally is a keystore
+  reference, and OpenRouter rejects it with a 401).
+* **Extraction is heuristic.** spaCy NER and a dependency pass, not an LLM.
+  The graph's entity layer is coarser than an LLM-built one; this lowers the
+  graph's ceiling and is stated rather than hidden.
+* **The encoder is small.** `all-MiniLM-L6-v2` runs on CPU. A larger encoder
+  would lift the vector baseline too; both rows move together, so the
   comparison stays fair.
 * **FinanceBench's licence is CC BY-NC 4.0** — non-commercial research use.
+
+---
+
+## Bugs found along the way
+
+Five bugs would each have produced a wrong headline. Each is now guarded by a
+test, and they are written up in full in [`NOTES.md`](NOTES.md). They are the
+most useful thing this project has to say about running SelfGraph on a real
+corpus:
+
+1. **The first metric could not discriminate.** Scoring the whole gold excerpt
+   against one passage capped an *oracle* retriever at 0.15, so every real
+   retriever looked equally bad. Switching to evidence units raised the
+   ceiling to 0.97.
+2. **Half the corpus was attributed to page 1**, because the page range was
+   read off the `[Page N]` markers inside a passage, and most passages contain
+   no marker.
+3. **The graph scored a flat zero** because the caller re-resolved passages the
+   graph system had already resolved, and dropped every one of them. No error
+   was raised.
+4. **The encoder saw only the first half of every passage** (a 256-token
+   default against 512-token passages).
+5. **The graph had zero edges**, because a schema naming relation types the
+   extractor never produces silently deletes the whole graph. This was the
+   decisive bug: with no edges the graph was just a slower, worse vector
+   search.

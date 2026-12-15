@@ -111,6 +111,20 @@ def main() -> None:
             f"CI=[{lo:+.3f}, {hi:+.3f}]"
         )
 
+    payload = {
+        "split": "dev-subset",
+        "n_questions": len(mini_questions),
+        "n_passages": len(mini_passages),
+        "documents": keep,
+        "systems": {name: p["summary"] for name, p in systems.items()},
+        "paired": compare(systems),
+        "results": systems,
+    }
+    out = WS / "results" / "devsubset_retrieval.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"wrote {out}")
+
     system.close()
     print(f"\nfinished in {time.perf_counter() - started:.0f}s")
 
