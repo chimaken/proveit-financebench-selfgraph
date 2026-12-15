@@ -57,6 +57,12 @@ def main() -> None:
     graph_path = GRAPH_DIR / f"{args.split}_graph.kuzu"
     index_path = GRAPH_DIR / f"{args.split}_passage_index.json"
     if not graph_path.exists() or not index_path.exists():
+        # A subset graph, built from the filings with the most questions, is
+        # used when the full split's graph is not built yet.
+        graph_path = GRAPH_DIR / "mini_graph.kuzu"
+        index_path = GRAPH_DIR / "mini_passage_index.json"
+        args.docs = args.docs or 6
+    if not graph_path.exists() or not index_path.exists():
         print(
             "The graph is not built. Run:\n"
             f"  python -m proveit.bakeoff build-graph --split {args.split} --reset",
@@ -76,7 +82,12 @@ def main() -> None:
     scores = baseline.matrix @ query
     order = np.argsort(-scores)[:10]
     vector_ranked = [
-        (passages[int(i)].passage_id, passages[int(i)].page_start, passages[int(i)].page_end)
+        (
+            passages[int(i)].passage_id,
+            passages[int(i)].text,
+            passages[int(i)].page_start,
+            passages[int(i)].page_end,
+        )
         for i in order
     ]
 
@@ -118,7 +129,7 @@ def main() -> None:
     print(f"Evidence units: {len(units)}")
     print()
     print("vector_dense top 10:")
-    for rank, (passage_id, start, end) in enumerate(vector_ranked, start=1):
+    for rank, (passage_id, _text, start, end) in enumerate(vector_ranked, start=1):
         print(f"  {rank:2d}. {passage_id}  pages {start}-{end}")
     print(f"  -> {v_hits}/{v_total} evidence units found, recall@10 = {v_hits / max(1, v_total):.3f}")
     print()
@@ -132,7 +143,7 @@ def main() -> None:
     if gold_pages:
         def pages_covered(ranked):
             covered = set()
-            for passage_id, start, end in ranked[:10]:
+            for _passage_id, _text, start, end in ranked[:10]:
                 covered.update(range(start, end + 1))
             return sorted(covered & set(gold_pages))
 
